@@ -73,13 +73,13 @@ header {
 
     /* --- SCROLLING LOGIC --- */
     /* 1. Prevent text from wrapping to a second line */
-    white-space: nowrap; 
-    
+    white-space: nowrap;
+
     /* 2. Hide the text when it moves off-screen */
-    overflow: hidden; 
-    
+    overflow: hidden;
+
     /* 3. Essential for positioning the moving text */
-    position: relative; 
+    position: relative;
     display: flex;
     align-items: center;
 }
@@ -88,10 +88,10 @@ header {
 header h1 {
     display: inline-block;
     margin: 0;
-    
+
     /* This pushes the text to the far right initially */
-    padding-left: 100%; 
-    
+    padding-left: 100%;
+
     /* The Animation: Name, Duration (20s), Timing, Loop */
     animation: scroll-right 7s linear infinite;
 }
@@ -101,6 +101,7 @@ header h1 {
     0% {
         transform: translateX(-100%);
     }
+
     100% {
         transform: translateX(0);
     }
@@ -109,10 +110,10 @@ header h1 {
 
 body {
     /* 1. The Gradient & Grain Combined */
-    background-image: 
+    background-image:
         /* LAYER 1: The Grain (Static) */
         url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E"),
-        
+
         /* LAYER 2: The Gradient (Animated) */
         /* I added a third color (#050505) to make the movement more obvious */
         radial-gradient(circle at center, #2a3028 0%, #0d0f0b 50%, #000000 100%);
@@ -120,14 +121,14 @@ body {
     /* 2. Background Settings */
     background-color: #0d0f0b;
     background-repeat: repeat, no-repeat;
-    
+
     /* CRITICAL CHANGE: We zoom in the gradient to 200% so we have room to pan around */
     background-size: 100px 100px, 200% 200%;
-    
+
     /* 3. The Animation Hook */
     /* Moves for 15 seconds, eases in and out, loops forever */
     animation: drift-gradient 15s ease-in-out infinite;
-    
+
     /* 4. Layout Settings (Keep these) */
     color: var(--text-color);
     font-family: var(--font-heading);
@@ -172,26 +173,26 @@ body {
    ========================================= */
 .viz-container {
     display: flex;
-    
+
     /* CHANGED: Forces the container to touch screen edges */
     width: 100%;
-    max-width: none; 
-    
+    max-width: none;
+
     /* Height settings remain the same */
-    height: 50vh; 
+    height: 50vh;
     min-height: 450px;
-    
+
     /* CHANGED: Remove side borders for a seamless "infinite" look.
        We only keep Top and Bottom borders now. */
     border-top: 9px solid var(--border-color);
     border-bottom: 9px solid var(--border-color);
     border-left: none;
     border-right: none;
-    
+
     background-color: var(--card-bg);
-    
+
     /* Shadow only at bottom since sides are cut off */
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 /* =========================================
@@ -404,18 +405,22 @@ input[type=range]::-webkit-slider-thumb:hover {
         /* Noise: Fixed | Gradient: Top Left */
         background-position: 0 0, 0% 0%;
     }
+
     25% {
         /* Noise: Fixed | Gradient: Top Right */
         background-position: 0 0, 100% 0%;
     }
+
     50% {
         /* Noise: Fixed | Gradient: Bottom Right */
         background-position: 0 0, 100% 100%;
     }
+
     75% {
         /* Noise: Fixed | Gradient: Bottom Left */
         background-position: 0 0, 0% 100%;
     }
+
     100% {
         /* Back to start */
         background-position: 0 0, 0% 0%;

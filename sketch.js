@@ -84,3 +84,5 @@ function drawComplexShape(p, factor) {
 // 4. Initialize the p5 instances
 new p5(sketchA);
 new p5(sketchB);
+
+// --- END OF FILE ---
