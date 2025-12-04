@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Failures in Funding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.1/p5.js"></script>
+    <script src="sketch.js" defer></script>
+    
+</head>
+
+<body>
+    <header>
+        <h1>venture capital</h1>
+    </header>
+
+
+    <div class="center-wrapper">
+
+        <div class="viz-container">
+            <div id="left-canvas-container" class="canvas-panel">
+                <div class="panel-label">Majority Access</div>
+                <div id="canvas-a" class="p5-canvas"></div>
+                <div class="data-overlay">
+                    <h3>98%</h3>
+                    <p>Funding</p>
+                </div>
+            </div>
+
+            <div id="right-canvas-container" class="canvas-panel">
+                <div class="panel-label">Minority Access</div>
+                <div id="canvas-b" class="p5-canvas"></div>
+                <div class="data-overlay">
+                    <h3 style="color: #bdef92;">2%</h3>
+                    <p>Funding</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-deck">
+            <div class="control-group">
+                <label>ALGORITHM INTENSITY</label>
+                <input type="range" id="complexity-slider" min="1" max="100" value="50">
+            </div>
+            <button id="reset-button">RESET DATA</button>
+        </div>
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,423 @@
+/* =========================================
+   1. GLOBAL VARIABLES (THE PALETTE)
+   Change these values to update colors across the whole site instantly.
+   ========================================= */
+:root {
+    /* The main background of the entire web page */
+    --bg-color: #0d0f0b;
+
+    /* The background of the visualization box and control deck */
+    --card-bg: #0d0f0b;
+
+    /* The "Highlight" color (Teal) used for sliders and active elements */
+    --accent-color: #559e51;
+
+    /* Main text color (Off-white is easier on the eyes than pure white) */
+    --text-color: #bdef92;
+
+    /* Borders and structural lines */
+    --border-color: #bdef92;
+
+    /* Fonts imported from Google Fonts */
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-data: 'Space Grotesk', monospace;
+}
+
+/* =========================================
+   2. PAGE SETUP (BODY)
+   Sets up the full-screen view and font defaults.
+   ========================================= */
+body {
+    /* 1. The Gradient & Grain Combined */
+    /* We use a comma to separate the layers. Top layer comes first. */
+    background-image:
+        /* LAYER 1: The Grain (Increased opacity to 0.15 so it's visible) */
+        /*url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%100noiseFilter)' opacity='0.15'/%3E%3C/svg%3E"),
+
+        /* LAYER 2: The Gradient (Radial looks more high-tech) */
+        /* Center is lighter (#222520) fading to your dark color (#0d0f0b) */
+        linear-gradient(#000000 1%, #0d0f0b 40%);
+
+    /* 2. Background Settings */
+    background-color: #0d0f0b;
+    /* Fallback */
+    /*background-repeat: repeat, no-repeat;
+    background-size: 100px 100px, cover;
+    /* Tiles the noise, stretches the gradient */
+
+    /* 3. Essential Layout Settings (Keep these!) */
+    color: var(--text-color);
+    font-family: var(--font-heading);
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+
+/* =========================================
+   3. HEADER (SCROLLING TICKER)
+   The title bar at the very top.
+   ========================================= */
+header {
+    /* --- YOUR ORIGINAL STYLING --- */
+    text-align: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #bdef92;
+
+    /* --- SCROLLING LOGIC --- */
+    /* 1. Prevent text from wrapping to a second line */
+    white-space: nowrap; 
+    
+    /* 2. Hide the text when it moves off-screen */
+    overflow: hidden; 
+    
+    /* 3. Essential for positioning the moving text */
+    position: relative; 
+    display: flex;
+    align-items: center;
+}
+
+/* We target the H1 inside the header to do the moving */
+header h1 {
+    display: inline-block;
+    margin: 0;
+    
+    /* This pushes the text to the far right initially */
+    padding-left: 100%; 
+    
+    /* The Animation: Name, Duration (20s), Timing, Loop */
+    animation: scroll-right 7s linear infinite;
+}
+
+/* Define the movement logic */
+@keyframes scroll-right {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+body {
+    /* 1. The Gradient & Grain Combined */
+    background-image: 
+        /* LAYER 1: The Grain (Static) */
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E"),
+        
+        /* LAYER 2: The Gradient (Animated) */
+        /* I added a third color (#050505) to make the movement more obvious */
+        radial-gradient(circle at center, #2a3028 0%, #0d0f0b 50%, #000000 100%);
+
+    /* 2. Background Settings */
+    background-color: #0d0f0b;
+    background-repeat: repeat, no-repeat;
+    
+    /* CRITICAL CHANGE: We zoom in the gradient to 200% so we have room to pan around */
+    background-size: 100px 100px, 200% 200%;
+    
+    /* 3. The Animation Hook */
+    /* Moves for 15 seconds, eases in and out, loops forever */
+    animation: drift-gradient 15s ease-in-out infinite;
+    
+    /* 4. Layout Settings (Keep these) */
+    color: var(--text-color);
+    font-family: var(--font-heading);
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   4. LAYOUT WRAPPER
+   This invisible box centers the "Instrument" in the middle of the screen.
+   ========================================= */
+.center-wrapper {
+    /* Takes up all remaining space below the header */
+    flex-grow: 1;
+
+    /* Flexbox Magic: Centers content Vertically and Horizontally */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Horizontal center */
+    justify-content: center;
+    /* Vertical center */
+
+    /* Adds a gap between the Visualization box and the Control Deck */
+    gap: 20px;
+}
+
+/* =========================================
+   5. THE VISUALIZATION CARD (FULL WIDTH)
+   ========================================= */
+.viz-container {
+    display: flex;
+    
+    /* CHANGED: Forces the container to touch screen edges */
+    width: 100%;
+    max-width: none; 
+    
+    /* Height settings remain the same */
+    height: 50vh; 
+    min-height: 450px;
+    
+    /* CHANGED: Remove side borders for a seamless "infinite" look.
+       We only keep Top and Bottom borders now. */
+    border-top: 9px solid var(--border-color);
+    border-bottom: 9px solid var(--border-color);
+    border-left: none;
+    border-right: none;
+    
+    background-color: var(--card-bg);
+    
+    /* Shadow only at bottom since sides are cut off */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+}
+
+/* =========================================
+   6. CANVAS PANELS (LEFT & RIGHT)
+   The individual containers for each side of the visualization.
+   ========================================= */
+.canvas-panel {
+    /* 'flex: 1' ensures both sides take up exactly 50% of the container */
+    flex: 1;
+
+    /* 'relative' positioning is needed so we can pin labels inside it */
+    position: relative;
+
+    /* The vertical divider line between the two panels */
+    border-right: 11px solid var(--border-color);
+
+    /* Stack internal elements (canvas, labels) vertically */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Removes the border from the very last panel (the Right side) */
+.canvas-panel:last-child {
+    border-right: none;
+}
+
+/* --- The "Majority/Minority" Label in the top left --- */
+.panel-label {
+    /* Absolute position pins it to the top-left corner relative to the panel */
+    position: absolute;
+    top: 10px;
+    left: 10px;
+
+    /* Typography */
+    font-family: var(--font-data);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+
+    /* Visuals */
+    background: #000;
+    padding: 5px 8px;
+    z-index: 10;
+    /* Ensures it sits ON TOP of the canvas */
+    border: 1px solid var(--border-color);
+}
+
+/* --- The Actual Drawing Area (p5.js) --- */
+.p5-canvas {
+    width: 100%;
+    height: 100%;
+
+
+}
+
+/* =========================================
+   7. DATA OVERLAY (98% vs 2%)
+   The big numbers in the bottom right corners.
+   ========================================= */
+.data-overlay {
+    /* Pins it to the bottom-right */
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+
+    text-align: right;
+
+    /* Important: Allows mouse clicks to pass through text to the canvas behind it */
+    pointer-events: none;
+}
+
+.data-overlay h3 {
+    font-family: var(--font-data);
+    font-size: 2rem;
+    /* Size of the big number */
+    margin: 0;
+    line-height: 1;
+}
+
+.data-overlay p {
+    font-size: 0.6rem;
+    /* Size of the label "Funding" */
+    text-transform: uppercase;
+    color: #bdef92;
+    margin: 0;
+}
+
+/* =========================================
+   8. CONTROL DECK (BOTTOM BAR)
+   The container for the slider and reset button.
+   ========================================= */
+.control-deck {
+    /* Matches the width of the viz container above it */
+    width: 70vw;
+    max-width: 1000px;
+
+    /* Layout: Row */
+    display: flex;
+    align-items: center;
+    /* Vertically center items */
+
+    /* Visual styling */
+    padding: 15px 25px;
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    font-family: var(--font-data);
+}
+
+/* Wrapper for the Label + Slider */
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    /* Space between label "Algorithm" and the slider */
+
+    /* CHANGED: Flex-grow makes this group expand to fill all available width */
+    flex-grow: 1;
+
+    /* ADDED: Adds space between the end of the slider and the Reset button */
+    margin-right: 30px;
+}
+
+.control-group label {
+    font-size: 1rem;
+    white-space: nowrap;
+    /* Prevents text from breaking onto two lines */
+    color: #bdef92;
+}
+
+/* =========================================
+   9. CUSTOM SLIDER STYLING
+   Browsers have ugly default sliders. This code creates a custom one.
+   ========================================= */
+input[type=range] {
+    -webkit-appearance: none;
+    /* Hides default slider */
+
+    /* CRITICAL CHANGE: This forces the slider to fill the empty space */
+    flex-grow: 1;
+    width: 100%;
+
+    background: transparent;
+    cursor: pointer;
+    /* Shows hand icon when hovering over the track */
+}
+
+/* The Track (The line the slider moves on) */
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 2px;
+    background: #bdef92;
+
+    /* Vertically center the track */
+    display: flex;
+    align-items: center;
+}
+
+/* The Thumb (The draggable square) */
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 12px;
+    width: 12px;
+    background: var(--accent-color);
+    /* The teal color */
+
+    /* Center the thumb on the track line */
+    margin-top: -5px;
+
+    border-radius: 0;
+    /* Square thumb for technical look */
+
+    /* Hover effect for the thumb itself */
+    transition: transform 0.1s;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    /* Slight pop when you grab it */
+}
+
+/* =========================================
+   10. BUTTON STYLING
+   The "Reset Data" button.
+   ========================================= */
+#reset-button {
+    background: transparent;
+    border: 1px solid #ff4757;
+    /* Red border */
+    color: #ff4757;
+    /* Red text */
+
+    font-family: var(--font-data);
+    font-size: 0.7rem;
+    padding: 8px 16px;
+
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.2s;
+    /* Smooth hover animation */
+}
+
+/* Hover Effect */
+#reset-button:hover {
+    background: #ff4757;
+    color: #000;
+    /* Text turns black on hover */
+}
+
+@keyframes drift-gradient {
+    0% {
+        /* Noise: Fixed | Gradient: Top Left */
+        background-position: 0 0, 0% 0%;
+    }
+    25% {
+        /* Noise: Fixed | Gradient: Top Right */
+        background-position: 0 0, 100% 0%;
+    }
+    50% {
+        /* Noise: Fixed | Gradient: Bottom Right */
+        background-position: 0 0, 100% 100%;
+    }
+    75% {
+        /* Noise: Fixed | Gradient: Bottom Left */
+        background-position: 0 0, 0% 100%;
+    }
+    100% {
+        /* Back to start */
+        background-position: 0 0, 0% 0%;
+    }
+}
