@@ -3,7 +3,7 @@
 // look into L systems 
 // animating procedural plant growth youtube video, figure how to bring in the good aspects of the other version of this
 
-
+// revert back to hairlines, for the UI, stretch the canvases so that theyre full bleed or aka the very top of the browser, AND REMOVE BIG SCROLLING TITLE
 
 
 // 1. SKETCH A: The Unrestricted/Majority Algorithm
