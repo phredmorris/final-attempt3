@@ -338,6 +338,7 @@ input[type=range] {
     /* Shows hand icon when hovering over the track */
 }
 
+
 /* The Track (The line the slider moves on) */
 input[type=range]::-webkit-slider-runnable-track {
     width: 100%;

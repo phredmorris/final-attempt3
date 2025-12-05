@@ -1,4 +1,10 @@
 // --- p5.js INSTANCE MODE SETUP ---
+//-look up how to embedd external vectors to p5.js sketches
+// look into L systems 
+// animating procedural plant growth youtube video, figure how to bring in the good aspects of the other version of this
+
+
+
 
 // 1. SKETCH A: The Unrestricted/Majority Algorithm
 const sketchA = function (p) {
